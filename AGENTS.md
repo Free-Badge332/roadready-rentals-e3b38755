@@ -41,3 +41,6 @@ use the editor.
 - Admin governance endpoints live in backend/src/admin with pure rules in admin-rules.ts, because role changes must be testable without a database.
 - Promo-code checks live in the backend discounts module and look up only the submitted code over the server's own connection, because renters cannot read promo_codes under its access policies.
 - Public listing lists show only status "approved" and available listings (isPubliclyAvailable), and the homepage Featured section shows only admin-set premium listings, because the hosted API returns pending listings too.
+
+## Translation
+- Dashboard/admin/safety/verify text is translated at runtime by src/components/site/AutoTranslate.tsx using exact-English keys in src/lib/am-dictionary.ts; add an entry there for any new English UI string, because those pages do not use i18n keys.

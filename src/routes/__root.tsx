@@ -15,6 +15,7 @@ import { DialogHost } from "@/components/site/dialogs";
 import { AuthProvider } from "@/lib/auth";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AutoTranslate } from "@/components/site/AutoTranslate";
 
 function NotFoundComponent() {
   return (
@@ -134,6 +135,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <AuthProvider>
         <Outlet />
+        <AutoTranslate />
         <Toaster position="top-center" richColors />
         <DialogHost />
       </AuthProvider>
