@@ -28,3 +28,16 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Preserve the TanStack Start bootstrap and pinned framework versions when importing source, because the preview and published runtime depend on them.
+- Keep the supplied Nest backend source separate under backend and default application requests to its existing hosted API, because it cannot run inside the app's Worker runtime.
+- Keep the imported Cloud adapter opt-in until database management is connected and its schema and privileged actions are verified, because the supplied publishable key cannot authorize administrative operations.
+- Store downloaded media through asset pointers, because binary source imports must remain portable and lightweight.
+
+- Serve bundled public help articles only when the help table is absent, because contextual help must stay available without disguising other database errors.
+- Treat missing optional listing columns (hourly_rate, instant_booking, cancellation_policy) as non-fatal after the API saves a listing, because the hosted database schema lacks them and is not managed here.
+
+- Admin governance endpoints live in backend/src/admin with pure rules in admin-rules.ts, because role changes must be testable without a database.
+- Promo-code checks live in the backend discounts module and look up only the submitted code over the server's own connection, because renters cannot read promo_codes under its access policies.
+- Public listing lists show only status "approved" and available listings (isPubliclyAvailable), and the homepage Featured section shows only admin-set premium listings, because the hosted API returns pending listings too.

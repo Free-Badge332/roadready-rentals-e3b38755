@@ -1,0 +1,72 @@
+[
+  {
+    "capability": "TanStack Start rental marketplace frontend",
+    "source": "GitHub repository src/, public/, package.json",
+    "outcome": "Imported the complete frontend without changing its existing .env",
+    "status": "verified",
+    "next_action": "None for the requested clone; 66 frontend tests and desktop/mobile browser checks pass"
+  },
+  {
+    "capability": "NestJS rental API source",
+    "source": "GitHub repository backend/",
+    "outcome": "Preserved the separate backend and its existing hosted API integration",
+    "status": "verified",
+    "next_action": "148 backend tests pass; three optional live-database integration tests remain skipped without local connection strings"
+  },
+  {
+    "capability": "Application schema",
+    "source": "backend/src/database/schema/schema.ts and backend/drizzle/migrations/",
+    "outcome": "Preserved the supplied backend schema source without applying or changing it",
+    "status": "preserved",
+    "next_action": "Existing hosted database remains authoritative"
+  },
+  {
+    "capability": "Application and user records",
+    "source": "Existing hosted database; no exports supplied",
+    "outcome": "Continues using existing records through the configured services",
+    "status": "verified_for_public_and_demo_renter_reads",
+    "next_action": "Write-flow verification requires an authorized account and should avoid unintended live records"
+  },
+  {
+    "capability": "Authentication, profiles, roles, and authorization",
+    "source": "Existing Supabase authentication and NestJS guards",
+    "outcome": "Preserved existing sign-in, roles, and row-level access behavior",
+    "status": "verified_for_demo_renter",
+    "next_action": "Owner/admin and mutating flows require separate authorized verification"
+  },
+  {
+    "capability": "Hosted API proxy and public endpoints",
+    "source": "src/routes/api/backend/$.ts and src/lib/api-client.ts",
+    "outcome": "Kept the fixed hosted upstream and same-origin published proxy",
+    "status": "verified",
+    "next_action": "Health returns 200 with a connected database; categories and 11 listings render"
+  },
+  {
+    "capability": "Fayda identity, Chapa payments, SMS/email, and media providers",
+    "source": "backend/src/fayda/, backend/src/payments/, frontend dialogs and notification flows",
+    "outcome": "Preserved all provider integrations and configuration names",
+    "status": "existing_service_preserved",
+    "next_action": "Live provider writes and callbacks require the existing provider accounts and credentials"
+  },
+  {
+    "capability": "Images and public assets",
+    "source": "src/assets/*.asset.json and public/",
+    "outcome": "Recovered all eight original images and registered them with this project",
+    "status": "verified",
+    "next_action": "No broken images or console errors remain on checked pages"
+  },
+  {
+    "capability": "Environment configuration",
+    "source": "GitHub repository .env",
+    "outcome": "Copied byte-for-byte with no edits",
+    "status": "verified",
+    "next_action": "Source and imported SHA-256 checksums match"
+  },
+  {
+    "capability": "Cutover and verification",
+    "source": "Imported application",
+    "outcome": "Running in the current preview with no service cutover",
+    "status": "verified",
+    "next_action": "Public browsing, API health, mobile layout, and demo renter sign-in were exercised successfully"
+  }
+]
